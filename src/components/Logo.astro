@@ -1,0 +1,8 @@
+---
+// Client logo (W-F112), same geometry as public/img/logo-modus.svg, drawn in currentColor.
+import logo from "../assets/logo-mark.svg?raw";
+interface Props { class?: string; }
+const { class: cls } = Astro.props;
+const svg = logo.replace("<svg ", '<svg aria-hidden="true" focusable="false" width="248" height="72" ');
+---
+<span class:list={["logo", cls]} set:html={svg} />

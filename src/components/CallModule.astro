@@ -1,0 +1,10 @@
+---
+// The brick call module — the signature of the page (concept.md §5). Real tel: link.
+import { contacts } from "../data/home";
+interface Props { size?: "hero" | "big"; class?: string; }
+const { size = "hero", class: cls } = Astro.props;
+---
+<a class:list={["call", `call--${size}`, cls]} href={contacts.phoneHref} data-rec="R-003">
+  <span class="call__label">Зателефонувати</span>
+  <span class="call__num">{contacts.phone}</span>
+</a>

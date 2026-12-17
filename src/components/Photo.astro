@@ -1,0 +1,21 @@
+---
+// Client photo: AVIF/WebP with srcset, intrinsic width/height (no CLS). Small sources are never upscaled.
+import { Picture } from "astro:assets";
+import type { ImageMetadata } from "astro";
+interface Props { img: ImageMetadata; alt: string; sizes: string; widths?: number[]; eager?: boolean; high?: boolean; class?: string; }
+const { img, alt, sizes, widths = [480, 800, 1200, 1600], eager = false, high = false, class: cls } = Astro.props;
+const w = widths.filter((x) => x <= img.width);
+if (!w.includes(img.width) && img.width < Math.max(...widths)) w.push(img.width);
+---
+<Picture
+  src={img}
+  alt={alt}
+  widths={w}
+  sizes={sizes}
+  formats={["avif", "webp"]}
+  fallbackFormat="jpg"
+  loading={eager ? "eager" : "lazy"}
+  decoding={eager ? "sync" : "async"}
+  fetchpriority={high ? "high" : undefined}
+  class={cls}
+/>

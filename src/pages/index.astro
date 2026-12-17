@@ -1,0 +1,288 @@
+---
+import Base from "../layouts/Base.astro";
+import Section from "../components/Section.astro";
+import FutureLink from "../components/FutureLink.astro";
+import Photo from "../components/Photo.astro";
+import Logo from "../components/Logo.astro";
+import Icon from "../components/Icon.astro";
+import CallModule from "../components/CallModule.astro";
+import "../styles/site.css";
+import tekturCyr from "../assets/fonts/tektur-cyrillic-wght-normal.woff2?url";
+import { contacts, socials, anchors, brands, heroPhotos, dirCols, dirRows, engineering, objects, objFilters, cycle, history } from "../data/home";
+
+const NOTE = "Розділ у розробці";
+const title = "Архітектурне бюро і будівельна група МОДУС — Київ";
+const description = "Архітектура, будівництво, інжиніринг і дизайн інтер'єрів: житло, медичні, готельні, офісні й промислові об'єкти. Київ, просп. Лобановського, 150Д.";
+const year = new Date().getFullYear();
+const dirLabel = { arch: "Архітектура", build: "Будівництво", int: "Дизайн інтер'єрів", eng: "Інжиніринг" } as const;
+const jsonld = {
+  "@context": "https://schema.org",
+  "@type": ["Organization", "LocalBusiness"],
+  name: "МОДУС",
+  alternateName: brands,
+  telephone: "+380442840407",
+  email: "info@moduscg.com",
+  address: { "@type": "PostalAddress", streetAddress: "просп. Лобановського, 150Д", addressLocality: "Київ", postalCode: "03118", addressCountry: "UA" },
+  sameAs: socials.map((s) => s.href),
+};
+const [hp1, hp2, hp3, hp4] = heroPhotos;
+---
+<Base lang="uk" title={title} description={description} headRec="R-SEO-004">
+  <Fragment slot="head">
+    <link rel="preload" href={tekturCyr} as="font" type="font/woff2" crossorigin />
+    <meta name="theme-color" content="#FFFFFF" />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <script type="application/ld+json" data-rec="R-SEO-008" set:html={JSON.stringify(jsonld)} />
+  </Fragment>
+
+  <header slot="header" id="header" class="site-header" data-rec="R-003">
+    <div class="container site-header__in">
+      <a class="site-header__logo" href="#top" aria-label="МОДУС, на початок сторінки"><Logo /></a>
+      <nav class="site-nav" id="site-nav" aria-label="Головне меню">
+        <ul class="site-nav__list">
+          {anchors.map((a) => <li><a class="ulink" href={`#${a.id}`}>{a.label}</a></li>)}
+        </ul>
+        <div class="site-nav__contacts">
+          <a class="site-nav__phone" href={contacts.phoneHref}>{contacts.phone}</a>
+          <a class="ulink" href={contacts.emailHref}>{contacts.email}</a>
+        </div>
+      </nav>
+      <div class="site-header__langs">
+        <FutureLink note={NOTE} class="lang">EN</FutureLink>
+        <FutureLink note={NOTE} class="lang">RU</FutureLink>
+      </div>
+      <a class="site-header__phone" href={contacts.phoneHref}>{contacts.phone}</a>
+      <a class="icon-btn icon-btn--call" href={contacts.phoneHref} aria-label={`Зателефонувати ${contacts.phone}`}><Icon name="phone" /></a>
+      <a class="icon-btn icon-btn--menu" href="#footer-nav" aria-controls="site-nav" aria-expanded="false" aria-label="Меню" data-menu-toggle>
+        <span class="icon-btn__open"><Icon name="menu" /></span>
+        <span class="icon-btn__close"><Icon name="close" /></span>
+      </a>
+    </div>
+  </header>
+
+  <Section id="hero" rec="R-002,R-008" class="hero">
+    <div class="container facade">
+      <div class="facade__text">
+        <h1 class="h1" data-rec="R-SEO-002">Архітектурне проєктування і будівництво в Києві та Україні — від ідеї до реалізації</h1>
+        <p class="lead">Група МОДУС з 2008 року: архітектура, будівництво, інжиніринг і дизайн інтер'єрів — повний цикл в одних руках.</p>
+        <a class="ulink hero__mail" href={contacts.emailHref} data-rec="R-003">Написати: {contacts.email}</a>
+      </div>
+      <figure class="module module--photo m1" data-rec="R-SEO-005,R-008">
+        <div class="module__img"><Photo img={hp1.img} alt={hp1.alt} sizes="(min-width: 768px) 33vw, 50vw" widths={[480, 800, 1200]} eager high /></div>
+        <figcaption><span class="cap-type">{hp1.type}</span><span class="cap-name">{hp1.name}</span></figcaption>
+      </figure>
+      <figure class="module module--photo m2">
+        <div class="module__img"><Photo img={hp2.img} alt={hp2.alt} sizes="(min-width: 768px) 25vw, 50vw" widths={[480, 800]} eager /></div>
+        <figcaption><span class="cap-type">{hp2.type}</span><span class="cap-name">{hp2.name}</span></figcaption>
+      </figure>
+      <CallModule class="m-call" />
+      <figure class="module module--photo m3">
+        <div class="module__img"><Photo img={hp3.img} alt={hp3.alt} sizes="(min-width: 768px) 25vw, 50vw" widths={[480, 800]} eager /></div>
+        <figcaption><span class="cap-type">{hp3.type}</span><span class="cap-name">{hp3.name}</span></figcaption>
+      </figure>
+      <figure class="module module--photo m4">
+        <div class="module__img"><Photo img={hp4.img} alt={hp4.alt} sizes="(min-width: 768px) 25vw, 50vw" widths={[480, 800]} eager /></div>
+        <figcaption><span class="cap-type">{hp4.type}</span><span class="cap-name">{hp4.name}</span></figcaption>
+      </figure>
+    </div>
+  </Section>
+
+  <Section id="directions" rec="R-004" class="section directions">
+    <div class="container">
+      <div class="sec-head">
+        <h2 class="h2">Що ви будуєте?</h2>
+        <p class="sec-head__text">Оберіть тип об'єкта: таблиця покаже, які напрями групи його покривають. Інжиніринг — окремі послуги, їх перелік під таблицею.</p>
+      </div>
+      <div class="matrix-wrap">
+        <table class="matrix" data-matrix>
+          <caption class="visually-hidden">Типи об'єктів і напрями МОДУС, які їх покривають</caption>
+          <thead>
+            <tr>
+              <th scope="col" class="matrix__type-head">Тип об'єкта</th>
+              {dirCols.map((c) => <th scope="col" class="matrix__dir-head"><span class="long">{c.label}</span><abbr class="short" title={c.label}>{c.short}</abbr></th>)}
+            </tr>
+          </thead>
+          <tbody>
+            {dirRows.map((r) => (
+              <tr data-row data-dirs={r.dirs.join(" ")} data-type={r.type}>
+                <th scope="row"><button type="button" class="matrix__btn" aria-pressed="false">{r.type}</button></th>
+                {dirCols.map((c) => (
+                  <td class:list={["matrix__cell", { "is-yes": r.dirs.includes(c.key) }]} data-dir={c.key} data-label={c.mob}>
+                    <span class="sq" aria-hidden="true"></span>
+                    <span class="visually-hidden">{r.dirs.includes(c.key) ? "так" : "ні"}</span>
+                  </td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <aside class="matrix-sum" aria-live="polite" data-summary>
+          <div class="matrix-sum__idle">
+            <span class="sq sq--accent" aria-hidden="true"></span>
+            <p>Натисніть на тип об'єкта в таблиці, і тут з'являться напрями, з якими ми можемо його взяти.</p>
+          </div>
+          <div class="matrix-sum__result" hidden>
+            <h3 class="h3" data-sum-type></h3>
+            <ul class="matrix-sum__list" data-sum-list>
+              {(["arch", "build", "int"] as const).map((k) => (
+                <li data-sum-dir={k}><FutureLink note={NOTE} class="flink">{dirLabel[k]}</FutureLink></li>
+              ))}
+            </ul>
+            <a class="ulink" href="#contacts">Обговорити об'єкт</a>
+          </div>
+        </aside>
+      </div>
+      <div class="eng">
+        <h3 class="h3 eng__title">Інжиніринг</h3>
+        <ul class="eng__list">
+          {engineering.map((e) => <li><span class="sq" aria-hidden="true"></span>{e}</li>)}
+        </ul>
+        <FutureLink note={NOTE} class="flink eng__more">Усе про інжиніринг</FutureLink>
+      </div>
+    </div>
+  </Section>
+
+  <Section id="objects" rec="R-005" class="section objects">
+    <div class="container">
+      <div class="sec-head">
+        <h2 class="h2">Об'єкти групи — від Києва до Лондона</h2>
+        <p class="sec-head__text">Добірка з портфоліо МОДУС: житло, медицина, офіси, логістика, освіта й культура в Україні та за кордоном.</p>
+      </div>
+      <div class="obj" data-rec="R-SEO-006">
+        <div class="obj__frame" data-frame>
+          {objects.map((o, i) => (
+            <figure class:list={["obj__shot", { "is-active": i === 0 }]} data-shot={o.id}>
+              <div class="obj__img"><Photo img={o.img} alt={`${o.type}, ${o.name}${o.place ? `, ${o.place}` : ""} — рендер`} sizes="(min-width: 1024px) 560px, 100vw" widths={[480, 800, 1200]} /></div>
+              <figcaption>
+                <span class="obj__shot-name">{o.name}</span>
+                <span class="obj__shot-meta">{o.type}{o.place && `, ${o.place}`}</span>
+                {o.motto && <span class="obj__shot-motto">«{o.motto}»</span>}
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+        <div class="obj__index">
+          <div class="obj__filter" role="group" aria-label="Фільтр об'єктів за напрямом" data-filter>
+            {objFilters.map((f, i) => (
+              <button type="button" class="chip" aria-pressed={i === 0 ? "true" : "false"} data-filter-key={f.key}>{f.label}</button>
+            ))}
+          </div>
+          <ul class="obj__list" data-objlist>
+            {objects.map((o) => (
+              <li class="obj__row" data-obj={o.id} data-dirs={o.dirs.join(" ")}>
+                <span class="future-link obj__link" role="link" aria-disabled="true" tabindex="0">
+                  <span class="obj__thumb" aria-hidden="true"><Photo img={o.img} alt="" sizes="72px" widths={[160]} /></span>
+                  <span class="obj__name">{o.name}</span>
+                  <span class="obj__type">{o.type}</span>
+                  <span class="obj__place">{o.place ?? ""}</span>
+                  <span class="future-link__note" aria-hidden="true">{NOTE}</span>
+                  <span class="visually-hidden">({o.dirs.map((d) => dirLabel[d]).join(", ")}{o.dirs.length ? "; " : ""}{NOTE})</span>
+                </span>
+              </li>
+            ))}
+          </ul>
+          <p class="obj__count" aria-live="polite" data-objcount>Показано {objects.length} з {objects.length}</p>
+          <FutureLink note={NOTE} class="flink flink--dark">Усі об'єкти</FutureLink>
+        </div>
+      </div>
+    </div>
+  </Section>
+
+  <Section id="cycle" class="section cycle">
+    <div class="container">
+      <div class="sec-head">
+        <h2 class="h2">Від ідеї до реалізації — одна відповідальність</h2>
+        <p class="sec-head__text">Мета групи — генеральне проєктування і генеральний підряд: усі етапи об'єкта в межах однієї групи.</p>
+      </div>
+      <ol class="cycle__line" data-reveal-line>
+        {cycle.map((c, i) => (
+          <li class="cycle__step" style={`--i:${i}`}>
+            <span class="cycle__mod" aria-hidden="true"><span>{String(i + 1).padStart(2, "0")}</span></span>
+            <h3 class="h3">{c.title}</h3>
+            <p>{c.text}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </Section>
+
+  <Section id="about" rec="R-007" class="section about">
+    <div class="container about__grid">
+      <div class="about__head">
+        <h2 class="h2">Група МОДУС з 2008 року</h2>
+        <p class="lead">Почалися з невеликої проєктної компанії, сьогодні це група з трьох брендів:</p>
+        <ul class="about__brands">
+          {brands.map((b) => <li>{b}</li>)}
+        </ul>
+        <p class="about__note">За даними компанії — 300 об'єктів у 45 містах 10 країн.</p>
+        <FutureLink note={NOTE} class="flink">Про нас — детально</FutureLink>
+      </div>
+      <ol class="axis">
+        {history.map((h) => (
+          <li class="axis__item">
+            <span class="axis__year">{h.year}</span>
+            <span class="axis__text">{h.text}</span>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </Section>
+
+  <Section id="contacts" rec="R-006,R-003" class="section contacts">
+    <div class="container contacts__grid">
+      <div class="contacts__main">
+        <h2 class="h2">Розкажіть про ваш об'єкт</h2>
+        <CallModule size="big" />
+        <ul class="contacts__list">
+          <li><Icon name="mail" size={20} /><a class="ulink" href={contacts.emailHref}>{contacts.email}</a></li>
+          <li><Icon name="pin" size={20} /><a class="ulink" href={contacts.mapHref} target="_blank" rel="noopener">{contacts.address}</a></li>
+        </ul>
+      </div>
+      <div class="contacts__prep">
+        <h3 class="h3">Що підготувати до розмови</h3>
+        <ol class="prep">
+          <li><span class="prep__n">1</span><span><strong>Тип і розташування об'єкта.</strong> Що це за будівля і де ділянка.</span></li>
+          <li><span class="prep__n">2</span><span><strong>Стадія.</strong> Ідея, ділянка, проєкт або вже будівництво.</span></li>
+          <li><span class="prep__n">3</span><span><strong>Потрібні напрями.</strong> Архітектура, будівництво, інжиніринг, інтер'єр або все разом.</span></li>
+        </ol>
+        <p class="contacts__hint">Документи й креслення зручно надіслати листом на <a class="ulink" href={contacts.emailHref}>{contacts.email}</a>.</p>
+      </div>
+    </div>
+  </Section>
+
+  <footer slot="footer" id="footer" class="site-footer" data-rec="R-007">
+    <div class="container site-footer__grid">
+      <div class="site-footer__brand">
+        <a class="site-footer__logo" href="#top" aria-label="МОДУС, на початок сторінки"><Logo /></a>
+        <ul class="site-footer__brands">{brands.map((b) => <li>{b}</li>)}</ul>
+      </div>
+      <nav class="site-footer__col" id="footer-nav" aria-label="Розділи головної">
+        <h2 class="site-footer__h">На сторінці</h2>
+        <ul>{anchors.map((a) => <li><a class="ulink" href={`#${a.id}`}>{a.label}</a></li>)}</ul>
+      </nav>
+      <div class="site-footer__col">
+        <h2 class="site-footer__h">Розділи</h2>
+        <ul>
+          {["Архітектура", "Будівництво", "Інжиніринг", "Дизайн інтер'єрів", "Об'єкти", "Медіа", "Про нас"].map((l) => <li><FutureLink note={NOTE} class="flink flink--dark">{l}</FutureLink></li>)}
+        </ul>
+      </div>
+      <div class="site-footer__col">
+        <h2 class="site-footer__h">Контакти</h2>
+        <ul>
+          <li><a class="site-footer__phone" href={contacts.phoneHref}>{contacts.phone}</a></li>
+          <li><a class="ulink" href={contacts.emailHref}>{contacts.email}</a></li>
+          <li><a class="ulink" href={contacts.mapHref} target="_blank" rel="noopener">{contacts.address}</a></li>
+        </ul>
+        <ul class="site-footer__social">
+          {socials.map((s) => <li><a class="ulink" href={s.href} target="_blank" rel="noopener">{s.name} {s.handle}</a></li>)}
+        </ul>
+      </div>
+    </div>
+    <div class="container site-footer__bottom">
+      <p>© {year} МОДУС</p>
+      <p class="site-footer__langs"><span>Мова сайту: українська</span> <FutureLink note={NOTE} class="flink flink--dark">English</FutureLink> <FutureLink note={NOTE} class="flink flink--dark">Русский</FutureLink></p>
+    </div>
+  </footer>
+</Base>
+
+<script src="../scripts/home.ts"></script>
